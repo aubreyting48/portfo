@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
   <!-- Custom styles -->
-  <link rel="stylesheet" href="css/styles.css?v=23092026-2">
+  <link rel="stylesheet" href="css/styles.css?v=10122026-1">
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5WWHMDSK"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -56,15 +56,18 @@
   </nav>
 
   <main>
+    <div class="cursor-follower"></div>
     <!-- ============================================================
          2. HERO SECTION
          ============================================================ -->
     <section id="hero" class="hero-section d-flex align-items-center">
       <div class="container">
-        <div class="hero-content">
+        <div class="hero-content mask-block">
           <p class="hero-kicker text-uppercase">Portfolio 2026</p>
-          <h1 class="hero-title">Full-Stack Designer</h1>
-          <p class="hero-specialty">UI/UX • Systems • Front-End • AI-Assisted</p>
+          <div class="title-mask">
+            <h1 class="hero-title mask-text">Full-Stack Designer</h1>
+          </div>
+          <p class="hero-specialty">UI/UX • Systems Design • Front-End Develop • AI-Assisted</p>
           <p class="hero-tagline">Connecting system architecture, purposeful design, and front-end execution—leveraging AI to accelerate web development and workflow efficiency without compromising human judgment or craft.</p>
           <div class="hero-actions d-flex flex-wrap gap-3">
             <a href="#work" class="btn btn-primary-custom">View Selected Work</a>
@@ -78,37 +81,52 @@
          3. ABOUT SECTION
          ============================================================ -->
     <section id="about" class="section-block">
-      <div class="container">
+      <div class="container mask-block">
+
         <p class="section-kicker">Who I Am</p>
-        <h2 class="section-title">About Me</h2>
+        <div class="title-mask">
+          <h2 class="section-title mask-text">About Me</h2>
+        </div>
         <div class="row g-5 align-items-start">
-          <div class="col-lg-7">
+          <div class="col-lg-6">
             <p class="about-bio">
-              Hi, I'm Ada. I specialize in website design, brand graphics, and front-end development. Beyond visual aesthetics, I architect digital systems on established infrastructure—transforming complex business workflows into intuitive, beautifully engineered products.
+              Hi, I'm Ada. I specialize in web design, brand graphics, and front-end development—architecting intuitive, beautifully engineered digital products from complex business workflows.
             </p>
             <p class="about-bio">
-              My technical background spans full-lifecycle digital product delivery. I build custom web interfaces, construct backend CMS modules for dynamic content management, conduct pre-launch User Acceptance Testing (UAT), and ensure mobile apps meet the latest Google Play Console compliance standards. Additionally, I mentor interning developers—translating high-level project strategy into daily tasks and technical guidance.
+              My technical background spans full-lifecycle digital product delivery—from building responsive web interfaces and custom backend CMS modules to leading pre-launch User Acceptance Testing (UAT). Alongside my core web work, I occasionally contribute to graphic design and multimedia projects. Beyond hands-on execution, I also mentor junior developers by translating high-level project strategy into actionable daily tasks and technical guidance.
             </p>
             <p class="about-bio">
-              I view AI as a strategic co-pilot. I leverage AI tools to streamline site audits, prototype revamps, accelerate front-end coding, and navigate complex store compliance requirements—always maintaining human craft, critical oversight, and final technical judgment over every deliverable.
+              I treat AI as a strategic co-pilot—using it to accelerate site audits, prototyping, front-end coding, and compliance research while maintaining human craft and final technical judgment over every deliverable.
             </p>
           </div>
-          <div class="col-lg-5">
+          <div class="col-lg-6">
             <p class="expertise-label">Capabilities</p>
+            <div class="expertise-pills d-flex flex-wrap gap-2 mb-5">
+              <span class="pill mint">UI/UX Design</span>
+              <span class="pill mint">Graphic Design</span>
+              <span class="pill mint">Brand Identity</span>
+              <span class="pill blue">Front-End Development</span>
+              <span class="pill blue">System Architecture</span>
+              <span class="pill blue">UAT</span>
+              <span class="pill pink">Mentorship</span>
+              <span class="pill pink">Project Coordination</span>
+              <span class="pill blue">AI-Assisted Design &amp; Development</span>
+            </div>
+            <p class="expertise-label">Tools & Tech Stack</p>
             <div class="expertise-pills d-flex flex-wrap gap-2">
-              <span class="pill">UI/UX Design</span>
-              <span class="pill">Front-End Development</span>
-              <span class="pill">System Architecture</span>
-              <span class="pill">UAT</span>
-              <span class="pill">Google Play Console</span>
-              <span class="pill">Intern Coordination</span>
-              <span class="pill">Brand Identity</span>
-              <span class="pill">Workflow Optimization</span>
-              <span class="pill">AI-Assisted Design &amp; Development</span>
-              <span class="pill">WordPress / Custom WPBakery Development</span>
+              <span class="pill">WordPress</span>
+              <span class="pill">Adobe Creative Suite (XD, Photoshop, Illustrator)</span>
+              <span class="pill">HTML5</span>
+              <span class="pill">CSS3</span>
+              <span class="pill">WordPress & WooCommerce</span>
+              <span class="pill">JavaScript (Working Knowledge)</span>
+              <span class="pill">PHP (Basic)</span>
+              <span class="pill">MySQL (Basic)</span>
+              <span class="pill">Cursor</span>
             </div>
           </div>
         </div>
+
       </div>
     </section>
 
@@ -116,9 +134,11 @@
          4. BRANDS / CLIENT SECTION
          ============================================================ -->
     <section id="brands" class="section-block brands-section">
-      <div class="container">
+      <div class="container mask-block">
         <p class="section-kicker">Collaborations</p>
-        <h2 class="section-title">Brands &amp; Projects I've Collaborated With</h2>
+        <div class="title-mask">
+          <h2 class="section-title mask-text">Brands &amp; Projects I've Collaborated With</h2>
+        </div>
       </div>
       <div class="marquee-stack">
         <!-- Track 1: 1_ prefixed logos, left to right -->
@@ -187,51 +207,53 @@
          5. HOW I WORK / PROCESS SECTION
          ============================================================ -->
     <section id="process" class="section-block">
-      <div class="container">
+      <div class="container mask-block">
         <p class="section-kicker">Method</p>
-        <h2 class="section-title">How I Work</h2>
+        <div class="title-mask">
+          <h2 class="section-title mask-text">How I Work</h2>
+        </div>
         <p class="section-subtitle">A structured, iterative process to deliver meaningful results.</p>
-        <div class="row g-4">
-          <div class="col-md-6 col-lg-4">
+        <div class="row g-4 fade-in-container">
+          <div class="col-md-6 col-lg-4 fade-in">
             <article class="process-card h-100">
               <span class="process-num">01</span>
               <h3>Understanding</h3>
               <p>Uncovering business goals, project scope, and key success metrics.</p>
             </article>
           </div>
-          <div class="col-md-6 col-lg-4">
+          <div class="col-md-6 col-lg-4 fade-in">
             <article class="process-card h-100">
               <span class="process-num">02</span>
-              <h3>Research</h3>
+              <h3>Research & Analyze</h3>
               <p>Analyzing user needs, market landscapes, and strategic benchmarks.</p>
             </article>
           </div>
-          <div class="col-md-6 col-lg-4">
+          <div class="col-md-6 col-lg-4 fade-in">
             <article class="process-card h-100">
               <span class="process-num">03</span>
               <h3>Design &amp; Construct</h3>
               <p>Creating visual identity, high-fidelity UI layouts, and front-end prototypes.</p>
             </article>
           </div>
-          <div class="col-md-6 col-lg-4">
+          <div class="col-md-6 col-lg-4 fade-in">
             <article class="process-card h-100">
               <span class="process-num">04</span>
               <h3>Test &amp; Review</h3>
               <p>Evaluating usability, gathering stakeholder feedback, and identifying edge cases.</p>
             </article>
           </div>
-          <div class="col-md-6 col-lg-4">
+          <div class="col-md-6 col-lg-4 fade-in">
             <article class="process-card h-100">
               <span class="process-num">05</span>
-              <h3>Repeat Steps 3 &amp; 4</h3>
-              <p>Refining details, polishing code/pixels, and iterating until goals are met.</p>
-            </article>
-          </div>
-          <div class="col-md-6 col-lg-4">
-            <article class="process-card h-100">
-              <span class="process-num">06</span>
               <h3>Launch</h3>
               <p>Final deployment, asset delivery, and post-launch monitoring.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 fade-in">
+            <article class="process-card h-100">
+              <span class="process-num">06</span>
+              <h3>Evaluate</h3>
+              <p>Refining details, polishing code/pixels, and iterating until goals are met.</p>
             </article>
           </div>
         </div>
@@ -242,19 +264,21 @@
          6. WORK / PORTFOLIO SECTION
          ============================================================ -->
     <section id="work" class="section-block">
-      <div class="container">
+      <div class="container mask-block">
         <p class="section-kicker">Selected Projects</p>
-        <h2 class="section-title">Featured Work</h2>
-        <div class="row g-4">
+        <div class="title-mask">
+          <h2 class="section-title mask-text">Featured Work</h2>
+        </div>
+        <div class="row g-4 fade-in-container">
 
           <!-- Project 1: 2025 National Game Portals -->
-          <div class="col-md-6 col-lg-4">
+          <div class="col-md-6 col-lg-4 fade-in">
             <article class="project-card h-100">
               <div class="project-cover cover-games has-image">
                 <img src="works/hkva_banner.png" alt="2025 National Game Portals banner">
               </div>
               <div class="project-body">
-                <h3>2025 National Game Portals</h3>
+                <h3>System Architecture Project</h3>
                 <p>Two dedicated web portals built to streamline volunteer engagement and organizer management for the 2025 National Games.</p>
                 <div class="d-flex flex-wrap gap-2 mb-3">
                   <span class="badge-pill">System Design</span>
@@ -269,13 +293,13 @@
           </div>
 
           <!-- Project 2: Portfolio Website - Louis Loong -->
-          <div class="col-md-6 col-lg-4">
+          <div class="col-md-6 col-lg-4 fade-in">
             <article class="project-card h-100">
               <div class="project-cover cover-loong has-image">
                 <img src="works/reda_Home_v2r5r2.png" alt="Portfolio website homepage for Louis Loong">
               </div>
               <div class="project-body">
-                <h3>Portfolio Website - Louis Loong</h3>
+                <h3>System Architecture & Web (UXUI) Design Project</h3>
                 <p>A clean, accessible portfolio and archive website for former LegCo Member Louis Loong, built on a custom company CMS for effortless content updates.</p>
                 <div class="d-flex flex-wrap gap-2 mb-3">
                   <span class="badge-pill">Web Design</span>
@@ -289,13 +313,13 @@
           </div>
 
           <!-- Project 3: Wong & Ouyang (HK) Ltd -->
-          <div class="col-md-6 col-lg-4">
+          <div class="col-md-6 col-lg-4 fade-in">
             <article class="project-card h-100">
               <div class="project-cover cover-wo cover-homepage has-image">
                 <img src="works/wongouyang_home.png" alt="Wong &amp; Ouyang homepage">
               </div>
               <div class="project-body">
-                <h3>Wong &amp; Ouyang (HK) Ltd Website</h3>
+                <h3>Responsive Website Project</h3>
                 <p>A high-precision corporate website for a leading architectural firm, built to strict client design specifications with tailored responsive CSS/JS overrides.</p>
                 <div class="d-flex flex-wrap gap-2 mb-3">
                   <span class="badge-pill">Web Design</span>
@@ -309,13 +333,13 @@
           </div>
 
           <!-- Project 4: ALS -->
-          <div class="col-md-6 col-lg-4">
+          <div class="col-md-6 col-lg-4 fade-in">
             <article class="project-card h-100">
               <div class="project-cover cover-wo cover-homepage has-image">
                 <img src="works/als_home.png" alt="ALS homepage">
               </div>
               <div class="project-body">
-                <h3>ALS Website</h3>
+                <h3>Web Design & CMS Project</h3>
                 <p>An accessible, highly scannable website for an academic institution, transforming complex course data and paper registration forms into intuitive multi-step web workflows.</p>
                 <div class="d-flex flex-wrap gap-2 mb-3">
                   <span class="badge-pill">Web Design</span>
@@ -330,13 +354,13 @@
           </div>
 
           <!-- Project 5: Red Seasons -->
-          <div class="col-md-6 col-lg-4">
+          <div class="col-md-6 col-lg-4 fade-in">
             <article class="project-card h-100">
               <div class="project-cover banner-on-light has-image">
                 <img src="works/redseasons_logo.png" alt="Red Seasons Aroma Restaurant logo">
               </div>
               <div class="project-body">
-                <h3>Red Seasons E-commerce Website &amp; System</h3>
+                <h3>Wordpress E-commerce Website plus In-house System Project</h3>
                 <p>An e-commerce platform featuring an integrated custom management system to handle inventory, products, deliveries, and promotional discounts.</p>
                 <div class="d-flex flex-wrap gap-2 mb-3">
                   <span class="badge-pill">System &amp; Data Architecture</span>
@@ -351,13 +375,13 @@
           </div>
 
           <!-- Project 6: HKAG -->
-          <div class="col-md-6 col-lg-4">
+          <div class="col-md-6 col-lg-4 fade-in">
             <article class="project-card h-100">
               <div class="project-cover cover-hkag cover-homepage has-image">
                 <img src="works/hkag_home.png" alt="Hong Kong Association of Gerontology homepage">
               </div>
               <div class="project-body">
-                <h3>HKAG Website (Hong Kong Association of Gerontology)</h3>
+                <h3>In-house System & Data Architecture</h3>
                 <p>An accessible, information-dense portal for an NGO serving the elderly and care-seekers, featuring structured dynamic directories for care homes and job listings.</p>
                 <div class="d-flex flex-wrap gap-2 mb-3">
                   <span class="badge-pill">System &amp; Data Architecture</span>
@@ -371,13 +395,13 @@
           </div>
 
           <!-- Project 7: Gig X Match -->
-          <div class="col-md-6 col-lg-4">
+          <div class="col-md-6 col-lg-4 fade-in">
             <article class="project-card h-100">
               <div class="project-cover banner-on-light has-image">
                 <img src="works/gigxmatch_full_v1.png" alt="Gig X Match brand logo on a light background">
               </div>
               <div class="project-body">
-                <h3>Gig X Match - Brand &amp; Logo Identity</h3>
+                <h3>Brand (Logo) Identity Project</h3>
                 <p>Brand visual identity and geometric logo design for an on-demand marketplace connecting event organizers with creative talent.</p>
                 <div class="d-flex flex-wrap gap-2 mb-3">
                   <span class="badge-pill">Brand Identity</span>
@@ -391,13 +415,13 @@
           </div>
 
           <!-- Project 8: Mobile App Suite & UX Case Studies -->
-          <div class="col-md-6 col-lg-4">
+          <div class="col-md-6 col-lg-4 fade-in">
             <article class="project-card h-100">
               <div class="project-cover cover-mobile has-image">
                 <img src="works/mobile_phcske_app_home_v2.png" alt="Mobile app home screen from the design suite">
               </div>
               <div class="project-body">
-                <h3>Mobile App Suite &amp; UX Case Studies</h3>
+                <h3>Mobile App Suite &amp; App Prototype</h3>
                 <p>A collection of mobile application design projects focusing on standardized design systems, intuitive multi-step workflows, and user-centered strategy.</p>
                 <div class="d-flex flex-wrap gap-2 mb-3">
                   <span class="badge-pill">Mobile UI/UX Design</span>
@@ -431,7 +455,7 @@
           </div>
 
           <!-- Project 10: AI-Assisted Website Audits & Revamp Prototypes -->
-          <div class="col-md-6 col-lg-4">
+          <div class="col-md-6 col-lg-4 fade-in">
             <article class="project-card h-100">
               <div class="project-cover cover-audit has-image">
                 <img src="works/audit_target1.png" alt="Review target 1 prototype homepage">
@@ -462,9 +486,11 @@
          ============================================================ -->
     <section id="contact" class="section-block contact-section">
       <div class="container">
-        <div class="contact-block text-center mx-auto">
+        <div class="contact-block text-center mx-auto mask-block">
           <p class="section-kicker">Contact</p>
-          <h2 class="section-title">Let's Connect</h2>
+          <div class="title-mask">
+            <h2 class="section-title mask-text">Let's Connect</h2>
+          </div>
           <p class="section-subtitle">Interested in collaborating or have a project in mind? Feel free to reach out.</p>
           <div class="email-wrap">
             <i class="bi bi-envelope email-icon" aria-hidden="true"></i>
@@ -965,8 +991,8 @@
             <button type="button" class="wireframe-thumb" data-full="works/mobile_banyan_User-survey.png" data-caption="Banyan survey">
               <img src="works/mobile_banyan_User-survey.png" alt="Banyan survey screen">
             </button>
-            <button type="button" class="wireframe-thumb" data-full="works/mobile_checkhealth_xd.png" data-caption="Health check workflow">
-              <img src="works/mobile_checkhealth_xd.png" alt="Health check app workflow screens">
+            <button type="button" class="wireframe-thumb" data-full="works/mobile_checkhealth_xd.png" data-caption="Health check Prototype">
+              <img src="works/mobile_checkhealth_xd.png" alt="Health check app prototype screens">
             </button>
             <button type="button" class="wireframe-thumb" data-full="works/mobile_checkhealth_human_model.png" data-caption="Health check body model">
               <img src="works/mobile_checkhealth_human_model.png" alt="Health check body model illustrations">
@@ -1151,12 +1177,12 @@
           <p>I reviewed existing organisation websites, spotted current UX, accessibility, content, and technical issues, then used AI as an assistant to structure those findings into audit reports. Where a revamp was the next step, I asked AI to help generate design directions and HTML prototypes—which I then checked, edited, and presented as a clearer before-and-after path.</p>
           <p>AI accelerated the documentation and first-pass mockups. I remained responsible for the brief, verifying issues on the live site, and deciding what to recommend.</p>
 
-          <h3><i class="fa-solid fa-user-gear me-2" aria-hidden="true"></i>My Role &amp; Workflow</h3>
+          <h3><i class="fa-solid fa-chart-diagram me-2" aria-hidden="true"></i>Workflow</h3>
           <ul>
-            <li><strong>Human review first:</strong> Inspected live sites for layout, mobile use, navigation, accessibility, SEO/GEO signals, performance, and conversion friction.</li>
-            <li><strong>AI-assisted audit reports:</strong> Combined my findings with AI to produce structured reports (health score, critical errors, UX recommendations, and suggested fixes).</li>
-            <li><strong>AI-assisted prototypes:</strong> Used AI to generate homepage/key-page concepts and HTML prototypes so stakeholders could see what a revamp might look like before a rebuild.</li>
-            <li><strong>Judgment stays human:</strong> I defined the audit brief, rejected weak suggestions, kept authentic photography where it mattered, and owned the final recommendation.</li>
+            <li><strong>Human review first:</strong> <br>Inspected live sites for layout, mobile use, navigation, accessibility, SEO/GEO signals, performance, and conversion friction.</li>
+            <li><strong>AI-assisted audit reports:</strong> <br>Using Cursor AI, I synthesized manual audit findings into a structured audit report detailing overall health scores, critical errors, UX recommendations, and actionable fixes. Within the same deliverable, I authored comprehensive redesign proposals covering visual direction, color palettes, sitemap architecture, and style guidelines.</li>
+            <li><strong>AI-assisted prototypes:</strong> <br>I used AI to generate homepage and key-page concepts alongside interactive HTML prototypes, allowing stakeholders to visualize a revamp before committing to a rebuild. After iterating on feedback to finalize the first design draft, I directly translated the detailed page layouts and content into code using targeted prompts in Cursor AI.</li>
+            <li><strong>Judgment stays human:</strong> <br>I defined the audit brief, rejected weak suggestions, kept authentic photography where it mattered, and owned the final recommendation.</li>
           </ul>
 
           <h3><i class="fa-solid fa-clipboard-check me-2" aria-hidden="true"></i>Case Studies</h3>
