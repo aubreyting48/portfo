@@ -5,12 +5,15 @@
 
 const startPortfolio = () => {
   initNavbarScrollState();
-  initActiveNavOnScroll();
+  //initActiveNavOnScroll();
   initMobileNavClose();
   initEmailCopy();
   initMarqueePause();
   initWireframeLightbox();
   initShowcaseJump();
+  initStaggeredFadeIn('.fade-in-container', '.fade-in', 150);
+  initMaskIn();
+  animateCursor();
 };
 
 if (document.readyState === "loading") {
@@ -331,4 +334,99 @@ function initShowcaseJump() {
   window.addEventListener("resize", onScroll);
   window.addEventListener("hashchange", onScroll);
   updateFromScroll();
+}
+
+
+/* --------------------------------------------------------------
+   Fade in animation on screen
+   -------------------------------------------------------------- */
+
+function initStaggeredFadeIn(sectionSelector = '.fade-in-container', itemSelector = '.fade-in', delayStep = 150) {
+  const sections = document.querySelectorAll(sectionSelector);
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        // Find all boxes inside this specific section
+        const items = entry.target.querySelectorAll(itemSelector);
+
+        items.forEach((item, index) => {
+          // Multiply index by delayStep (e.g., 0ms, 150ms, 300ms, 450ms)
+          item.style.transitionDelay = `${index * delayStep}ms`;
+          item.classList.add('is-visible');
+        });
+
+        // Unobserve the section so the animation only runs once
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.2 // Triggers when 20% of the section is visible
+  });
+
+  sections.forEach(section => observer.observe(section));
+}
+
+
+/* --------------------------------------------------------------
+   Mask in animation on screen
+   -------------------------------------------------------------- */
+
+function initMaskIn() {
+  const blocks = document.querySelectorAll(".mask-block");
+
+  // Apply a staggered delay to each line inside a block
+  blocks.forEach((block, blockIndex) => {
+    const lines = block.querySelectorAll(".mask-text");
+    lines.forEach((line, index) => {
+      const delay = (blockIndex * 150) + (index * 100);
+      line.style.transitionDelay = `${delay}ms`;
+    });
+  });
+
+  // Trigger animation once when scrolled into view
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target); // Run only once
+        }
+      });
+    },
+    { threshold: 0.2 }
+  );
+
+  blocks.forEach((block) => observer.observe(block));
+}
+
+
+/* --------------------------------------------------------------
+   Cursor Tracker
+   -------------------------------------------------------------- */
+
+const circle = document.querySelector(".cursor-follower");
+
+let mouseX = -100;
+let mouseY = -100;
+let circleX = -100;
+let circleY = -100;
+
+// Lower = slower/heavier delay (e.g., 0.08), Higher = snappier (e.g., 0.25)
+const ease = 0.2;
+
+window.addEventListener("mousemove", (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+
+function animateCursor() {
+  // Move a percentage of the remaining distance each frame
+  circleX += (mouseX - circleX) * ease;
+  circleY += (mouseY - circleY) * ease;
+
+  // Subtract half of width/height (16px) to center the 32px circle on the tip
+  circle.style.transform = `translate3d(${circleX - 90}px, ${circleY - 90}px, 0)`;
+
+  requestAnimationFrame(animateCursor);
 }
