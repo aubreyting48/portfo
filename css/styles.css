@@ -6,7 +6,7 @@
   --color-accent: #00D7D2;
   --color-secondary: #8E72EE;
   --color-text: #E4E3EC;
-  --color-text-muted: rgba(228, 227, 236, 0.68);
+  --color-text-muted: rgba(228, 227, 236, 0.8);
   --color-surface: rgba(25, 25, 39, 0.72);
   --color-border: rgba(142, 114, 238, 0.28);
   --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -34,7 +34,7 @@ body {
   font-family: var(--font-sans);
   color: var(--color-text);
   background-color: var(--bg-main);
-  line-height: 1.65;
+  line-height: 1.8;
   overflow-x: hidden;
 }
 
@@ -55,6 +55,17 @@ a:hover {
 section {
   position: relative;
   z-index: 1;
+}
+
+.fade-in-container .fade-in {
+  opacity: 0;
+  transform: translateY(20px); /* Optional: subtle upward slide */
+  transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+}
+
+.fade-in-container .fade-in.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* ============================================================
@@ -125,7 +136,7 @@ section {
    NAVBAR
    ============================================================ */
 .site-navbar {
-  background-color: rgba(25, 25, 39, 0.55);
+  background-color: rgba(25, 25, 39, 0);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid transparent;
@@ -163,11 +174,48 @@ section {
 }
 
 .navbar-toggler {
-  border-color: rgba(228, 227, 236, 0.25);
+  border-color: transparent;
 }
 
 .navbar-toggler:focus {
-  box-shadow: 0 0 0 0.2rem rgba(0, 215, 210, 0.25);
+  box-shadow: none;
+}
+
+.navbar-toggler-icon {
+  position: relative;
+}
+
+.navbar-toggler .navbar-toggler-icon {
+  background-image: none;
+}
+
+.navbar-toggler .navbar-toggler-icon:before, .navbar-toggler .navbar-toggler-icon:after {
+  content: "";
+  width: 80%;
+  height: 2px;
+  background-color: #97989e;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transition: transform 0.3s;
+}
+
+.navbar-toggler .navbar-toggler-icon:before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.navbar-toggler .navbar-toggler-icon:after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.navbar-toggler.collapsed .navbar-toggler-icon:before {
+  top: 40%;
+  transform: translate(-50%, -50%) rotate(0);
+}
+
+.navbar-toggler.collapsed .navbar-toggler-icon:after {
+  top: 60%;
+  transform: translate(-50%, -50%) rotate(0);
 }
 
 @media (max-width: 991.98px) {
@@ -339,6 +387,21 @@ section {
   font-size: 0.9rem;
 }
 
+.pill.mint {
+  border-color: #00D7D2;
+  background-color: rgba(0, 215, 210, 0.15);
+}
+
+.pill.blue {
+  border-color: #1d59ca;
+  background-color: rgba(4, 31, 206, 0.15);
+}
+
+.pill.pink {
+  border-color: #eb2883;
+  background-color: rgba(235, 40, 131, 0.15);
+}
+
 /* ============================================================
    BRAND MARQUEES (dual tracks)
    Track 1 (.marquee-ltr): left → right
@@ -391,7 +454,7 @@ section {
   padding: 0.55rem 0.85rem;
   border-radius: 10px;
   background: #ffffff;
-  opacity: 0.78;
+  opacity: 0.28;
   filter: grayscale(1);
   transition: opacity 0.25s ease, filter 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
@@ -516,7 +579,7 @@ section {
 .modal-banner.has-image img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: scale-down;
   display: block;
 }
 
@@ -780,13 +843,14 @@ section {
 }
 
 .project-body h3 {
-  font-size: 1.2rem;
+  font-size: 1.4rem;
+  line-height: 1.4;
   margin-bottom: 0.45rem;
 }
 
 .project-body p {
   color: var(--color-text-muted);
-  font-size: 0.95rem;
+  font-size: 1rem;
   flex: 1;
 }
 
@@ -822,10 +886,10 @@ section {
 }
 
 .project-modal h3 {
-  font-size: 1rem;
+  font-size: 1.15rem;
   color: var(--color-accent);
-  margin-top: 1.1rem;
-  margin-bottom: 0.55rem;
+  margin-top: 1.8rem;
+  margin-bottom: 1.2rem;
 }
 
 .modal-tagline {
@@ -1216,5 +1280,58 @@ html:has(.showcase-jumpbar) {
   .glow-orb-tertiary,
   .marquee-track {
     animation: none;
+  }
+}
+
+
+/* ============================================================
+   TITLE MASKING ANIMATION
+   ============================================================ */
+.title-mask {
+  overflow: hidden; /* Acts as the mask boundary */
+}
+
+.mask-text {
+  display: block;
+  transform: translateY(105%); /* Start hidden below the mask */
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+/* Triggered state */
+.mask-block.is-visible .mask-text {
+  transform: translateY(0);
+}
+
+/* Accessibility: respect user motion settings */
+@media (prefers-reduced-motion: reduce) {
+  .mask-text {
+    transform: none;
+    transition: none;
+  }
+}
+
+
+.cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle,rgba(13, 247, 255, 0.5) 0%, transparent 100%);
+  filter: blur(120px);
+  border: 2px solid transparent;
+  border-radius: 50%;
+  pointer-events: none; /* Prevents blocking clicks */
+  z-index: 9999;
+  will-change: transform;
+  /* Start off-screen before first mouse move */
+  transform: translate3d(-100px, -100px, 0);
+}
+
+/* Hide on touch devices where there is no mouse cursor */
+@media (hover: none) and (pointer: coarse) {
+  .cursor-follower {
+    display: none;
   }
 }
