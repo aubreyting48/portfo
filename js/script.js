@@ -11,6 +11,7 @@ const startPortfolio = () => {
   initMarqueePause();
   initWireframeLightbox();
   initShowcaseJump();
+  initWorkFilter();
   initStaggeredFadeIn('.fade-in-container', '.fade-in', 150);
   initMaskIn();
   animateCursor();
@@ -336,6 +337,211 @@ function initShowcaseJump() {
   updateFromScroll();
 }
 
+/* --------------------------------------------------------------
+   Work projects: filter visible cards by a tag from data-tags
+   -------------------------------------------------------------- */
+function initWorkFilter() {
+  const filter = document.getElementById("workTagFilter");
+  const status = document.getElementById("workFilterStatus");
+  const projects = Array.from(document.querySelectorAll("#work .project[data-tags]"));
+  if (!filter || !projects.length) return;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const exitDuration = 280;
+  const moveDuration = 420;
+  let activeAnimations = [];
+  let exitTimer;
+  let transitionId = 0;
+
+  const tagLabels = {
+    "ai-assisted": "AI-Assisted",
+    "cms-development-inhouse": "CMS Development (In-house)",
+    "cms-development-thirdparty": "CMS Development (Third-party)",
+    "front-end-development": "Front-End Development",
+    "mobile-app-design": "Mobile App Design",
+    "system-development": "System Development",
+    "uxui-design": "UX/UI Design",
+    "wcag": "WCAG",
+    "web-accessibility": "Web Accessibility",
+    "web-development": "Web Development",
+    "web-design": "Web Design",
+    "workflow-design": "Workflow Design"
+  };
+
+  const formatTag = (tag) => tagLabels[tag] || tag
+    .split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+
+  const tags = [...new Set(projects.flatMap((project) => (
+    project.dataset.tags.split(/\s+/).filter(Boolean)
+  )))].sort((a, b) => formatTag(a).localeCompare(formatTag(b)));
+
+  tags.forEach((tag) => {
+    const option = document.createElement("option");
+    option.value = tag;
+    option.textContent = formatTag(tag);
+    filter.appendChild(option);
+  });
+
+  const finishFilter = (visibleProjects, enteringProjects, currentTransitionId) => {
+    const enteringProjectSet = new Set(enteringProjects);
+    const finalPositions = new Map(
+      visibleProjects.map((project) => [project, project.getBoundingClientRect()])
+    );
+
+    activeAnimations = visibleProjects.flatMap((project) => {
+      const firstPosition = project.dataset.filterX
+        ? {
+            left: Number(project.dataset.filterX),
+            top: Number(project.dataset.filterY)
+          }
+        : null;
+      const finalPosition = finalPositions.get(project);
+      delete project.dataset.filterX;
+      delete project.dataset.filterY;
+
+      if (!firstPosition || enteringProjectSet.has(project)) return [];
+
+      const deltaX = firstPosition.left - finalPosition.left;
+      const deltaY = firstPosition.top - finalPosition.top;
+      if (!deltaX && !deltaY) return [];
+
+      return [project.animate([
+        { transform: `translate(${deltaX}px, ${deltaY}px)` },
+        { transform: "translate(0, 0)" }
+      ], {
+        duration: moveDuration,
+        easing: "cubic-bezier(0.16, 1, 0.3, 1)"
+      })];
+    });
+
+    enteringProjects.forEach((project) => {
+      activeAnimations.push(project.animate([
+        { opacity: 0, transform: "scale(0.94)" },
+        { opacity: 1, transform: "scale(1)" }
+      ], {
+        duration: moveDuration,
+        easing: "cubic-bezier(0.16, 1, 0.3, 1)"
+      }));
+    });
+
+    Promise.all(activeAnimations.map((animation) => animation.finished.catch(() => {})))
+      .then(() => {
+        if (currentTransitionId !== transitionId) return;
+        projects.forEach((project) => {
+          project.classList.remove("is-filter-entering", "is-filter-exiting");
+          project.style.removeProperty("z-index");
+        });
+        activeAnimations = [];
+      });
+  };
+
+  const updateProjects = () => {
+    transitionId += 1;
+    const currentTransitionId = transitionId;
+    window.clearTimeout(exitTimer);
+    activeAnimations.forEach((animation) => animation.cancel());
+    activeAnimations = [];
+
+    const selectedTag = filter.value;
+    let visibleCount = 0;
+    const firstPositions = new Map(
+      projects
+        .filter((project) => !project.classList.contains("d-none"))
+        .map((project) => [project, project.getBoundingClientRect()])
+    );
+    const exitingProjects = [];
+    const enteringProjects = [];
+
+    projects.forEach((project) => {
+      const projectTags = project.dataset.tags.split(/\s+/);
+      const isVisible = !selectedTag || projectTags.includes(selectedTag);
+      const wasHidden = project.classList.contains("d-none")
+        || project.classList.contains("is-filter-exiting");
+      project.classList.remove("is-filter-entering", "is-filter-exiting");
+      project.style.removeProperty("z-index");
+      project.removeAttribute("aria-hidden");
+      project.removeAttribute("inert");
+
+      if (isVisible) {
+        visibleCount += 1;
+        if (wasHidden) {
+          enteringProjects.push(project);
+        }
+      } else {
+        exitingProjects.push(project);
+      }
+    });
+
+    if (reduceMotion.matches) {
+      projects.forEach((project) => {
+        const isVisible = !selectedTag || project.dataset.tags.split(/\s+/).includes(selectedTag);
+        project.classList.toggle("d-none", !isVisible);
+        project.toggleAttribute("aria-hidden", !isVisible);
+        project.toggleAttribute("inert", !isVisible);
+      });
+    } else {
+      exitingProjects.forEach((project) => {
+        project.classList.add("is-filter-exiting");
+        project.style.zIndex = "1";
+        project.setAttribute("aria-hidden", "true");
+        project.setAttribute("inert", "");
+        activeAnimations.push(project.animate([
+          { opacity: 1, transform: "scale(1)" },
+          { opacity: 0, transform: "scale(0.88)" }
+        ], {
+          duration: exitDuration,
+          easing: "ease-in"
+        }));
+      });
+
+      exitTimer = window.setTimeout(() => {
+        activeAnimations.forEach((animation) => animation.cancel());
+        activeAnimations = [];
+
+        exitingProjects.forEach((project) => {
+          project.classList.add("d-none");
+          project.classList.remove("is-filter-exiting");
+          project.style.removeProperty("z-index");
+        });
+
+        const visibleProjects = projects.filter((project) => (
+          !selectedTag || project.dataset.tags.split(/\s+/).includes(selectedTag)
+        ));
+
+        enteringProjects.forEach((project) => {
+          project.classList.remove("d-none");
+          project.classList.add("is-filter-entering");
+          project.classList.add("is-visible");
+          project.style.zIndex = "3";
+          project.removeAttribute("aria-hidden");
+          project.removeAttribute("inert");
+        });
+
+        visibleProjects.forEach((project) => {
+          const firstPosition = firstPositions.get(project);
+          if (firstPosition) {
+            project.dataset.filterX = String(firstPosition.left);
+            project.dataset.filterY = String(firstPosition.top);
+          }
+          project.removeAttribute("aria-hidden");
+          project.removeAttribute("inert");
+        });
+
+        finishFilter(visibleProjects, enteringProjects, currentTransitionId);
+      }, exitDuration);
+    }
+
+    if (status) {
+      const label = selectedTag ? formatTag(selectedTag) : "All Projects";
+      status.textContent = `${visibleCount} ${visibleCount === 1 ? "project" : "projects"} shown for ${label}.`;
+    }
+  };
+
+  filter.addEventListener("change", updateProjects);
+  updateProjects();
+}
+
 
 /* --------------------------------------------------------------
    Fade in animation on screen
@@ -394,7 +600,7 @@ function initMaskIn() {
         }
       });
     },
-    { threshold: 0.2 }
+    { threshold: 0.15 }
   );
 
   blocks.forEach((block) => observer.observe(block));
