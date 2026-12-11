@@ -68,6 +68,17 @@ section {
   transform: translateY(0);
 }
 
+.fade-in-container .project.is-filter-entering {
+  position: relative;
+  z-index: 3;
+}
+
+.fade-in-container .project.is-filter-exiting {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
 /* ============================================================
    FIXED BACKGROUND LIGHTING
    ============================================================ */
@@ -255,6 +266,43 @@ section {
   color: var(--color-text-muted);
   max-width: 36rem;
   margin-bottom: 2.5rem;
+}
+
+.work-section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 1.25rem;
+}
+
+.work-section-heading .section-title {
+  margin-bottom: 0;
+}
+
+.work-filter {
+  flex: 0 0 15rem;
+}
+
+.work-filter-label {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+}
+
+.work-filter-select {
+  color: var(--color-text);
+  background-color: rgba(25, 25, 39, 0.92);
+  border-color: var(--color-border);
+  border-radius: 10px;
+  min-height: 2.75rem;
+}
+
+.work-filter-select:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 0.2rem rgba(0, 215, 210, 0.16);
 }
 
 /* ============================================================
@@ -1256,6 +1304,17 @@ html:has(.showcase-jumpbar) {
     min-width: 0;
   }
 
+  .work-section-header {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .work-filter {
+    flex-basis: auto;
+    width: 100%;
+  }
+
   .site-navbar .navbar-nav {
     padding-top: 0.75rem;
     padding-bottom: 0.5rem;
@@ -1273,6 +1332,11 @@ html:has(.showcase-jumpbar) {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .fade-in-container .project.is-filter-entering,
+  .fade-in-container .project.is-filter-exiting {
+    position: static;
   }
 
   .glow-orb-primary,
