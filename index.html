@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
   <!-- Custom styles -->
-  <link rel="stylesheet" href="css/styles.css?v=10122026-1">
+  <link rel="stylesheet" href="css/styles.css?v=11122026-1">
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5WWHMDSK"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -265,14 +265,25 @@
          ============================================================ -->
     <section id="work" class="section-block">
       <div class="container mask-block">
-        <p class="section-kicker">Selected Projects</p>
-        <div class="title-mask">
-          <h2 class="section-title mask-text">Featured Work</h2>
+        <div class="work-section-header">
+          <div class="work-section-heading">
+            <p class="section-kicker">Selected Projects</p>
+            <div class="title-mask">
+              <h2 class="section-title mask-text">Featured Work</h2>
+            </div>
+          </div>
+          <div class="work-filter">
+            <label for="workTagFilter" class="work-filter-label">Filter by tag</label>
+            <select id="workTagFilter" class="form-select work-filter-select">
+              <option value="">All Projects</option>
+            </select>
+            <p id="workFilterStatus" class="visually-hidden" aria-live="polite"></p>
+          </div>
         </div>
         <div class="row g-4 fade-in-container">
 
           <!-- Project 1: 2025 National Game Portals -->
-          <div class="col-md-6 col-lg-4 fade-in">
+          <div class="col-md-6 col-lg-4 fade-in project" data-tags="system-design uxui-design web-development system-development wcag">
             <article class="project-card h-100">
               <div class="project-cover cover-games has-image">
                 <img src="works/hkva_banner.png" alt="2025 National Game Portals banner">
@@ -293,7 +304,7 @@
           </div>
 
           <!-- Project 2: Portfolio Website - Louis Loong -->
-          <div class="col-md-6 col-lg-4 fade-in">
+          <div class="col-md-6 col-lg-4 fade-in project" data-tags="web-design uxui-design web-development cms-development-inhouse database coordination">
             <article class="project-card h-100">
               <div class="project-cover cover-loong has-image">
                 <img src="works/reda_Home_v2r5r2.png" alt="Portfolio website homepage for Louis Loong">
@@ -313,7 +324,7 @@
           </div>
 
           <!-- Project 3: Wong & Ouyang (HK) Ltd -->
-          <div class="col-md-6 col-lg-4 fade-in">
+          <div class="col-md-6 col-lg-4 fade-in project" data-tags="front-end-development cms-development-thirdparty coordination">
             <article class="project-card h-100">
               <div class="project-cover cover-wo cover-homepage has-image">
                 <img src="works/wongouyang_home.png" alt="Wong &amp; Ouyang homepage">
@@ -333,7 +344,7 @@
           </div>
 
           <!-- Project 4: ALS -->
-          <div class="col-md-6 col-lg-4 fade-in">
+          <div class="col-md-6 col-lg-4 fade-in project" data-tags="web-design front-end-development cms-development-thirdparty coordination">
             <article class="project-card h-100">
               <div class="project-cover cover-wo cover-homepage has-image">
                 <img src="works/als_home.png" alt="ALS homepage">
@@ -354,7 +365,7 @@
           </div>
 
           <!-- Project 5: Red Seasons -->
-          <div class="col-md-6 col-lg-4 fade-in">
+          <div class="col-md-6 col-lg-4 fade-in project" data-tags="uxui-design cms-development-thirdparty cms-development-inhouse database coordination">
             <article class="project-card h-100">
               <div class="project-cover banner-on-light has-image">
                 <img src="works/redseasons_logo.png" alt="Red Seasons Aroma Restaurant logo">
@@ -375,7 +386,7 @@
           </div>
 
           <!-- Project 6: HKAG -->
-          <div class="col-md-6 col-lg-4 fade-in">
+          <div class="col-md-6 col-lg-4 fade-in project" data-tags="cms-development-inhouse database web-accessibility">
             <article class="project-card h-100">
               <div class="project-cover cover-hkag cover-homepage has-image">
                 <img src="works/hkag_home.png" alt="Hong Kong Association of Gerontology homepage">
@@ -395,7 +406,7 @@
           </div>
 
           <!-- Project 7: Gig X Match -->
-          <div class="col-md-6 col-lg-4 fade-in">
+          <div class="col-md-6 col-lg-4 fade-in project" data-tags="brand-identity">
             <article class="project-card h-100">
               <div class="project-cover banner-on-light has-image">
                 <img src="works/gigxmatch_full_v1.png" alt="Gig X Match brand logo on a light background">
@@ -415,7 +426,7 @@
           </div>
 
           <!-- Project 8: Mobile App Suite & UX Case Studies -->
-          <div class="col-md-6 col-lg-4 fade-in">
+          <div class="col-md-6 col-lg-4 fade-in project" data-tags="uxui-design mobile-app-design workflow-design prototype coordination">
             <article class="project-card h-100">
               <div class="project-cover cover-mobile has-image">
                 <img src="works/mobile_phcske_app_home_v2.png" alt="Mobile app home screen from the design suite">
@@ -455,7 +466,7 @@
           </div>
 
           <!-- Project 10: AI-Assisted Website Audits & Revamp Prototypes -->
-          <div class="col-md-6 col-lg-4 fade-in">
+          <div class="col-md-6 col-lg-4 fade-in project" data-tags="web-design uxui-design ai-assisted prototype">
             <article class="project-card h-100">
               <div class="project-cover cover-audit has-image">
                 <img src="works/audit_target1.png" alt="Review target 1 prototype homepage">
@@ -537,8 +548,8 @@
           <h3><i class="fa-solid fa-circle-info me-2" aria-hidden="true"></i>Project Overview</h3>
           <p>Designed and developed two interconnected systems for event operations:</p>
           <ol>
-            <li><strong>Volunteer Portal:</strong> Public-facing platform for volunteers to browse event details, register materials, and claim volunteer rewards.</li>
-            <li><strong>Organizer Management Portal:</strong> Administrative system for event staff to distribute announcements, coordinate volunteers, manage material distribution, and generate official certificates.</li>
+            <li><strong>Volunteer Portal:</strong> A public-facing platform enabling volunteers to browse events, register for activities and materials, complete post-event surveys, and redeem rewards. It also incorporates role-based access control, granting designated group leaders elevated permissions to manage on-site attendance tracking.</li>
+            <li><strong>Organizer Management Portal:</strong> An internal administrative system enabling event staff to broadcast announcements, coordinate volunteers, manage activities, track material inventory and distribution, and generate official certificates.</li>
           </ol>
 
           <h3><i class="fa-solid fa-user-gear me-2" aria-hidden="true"></i>My Role &amp; Job Duties</h3>
@@ -556,6 +567,9 @@
 
           <h3><i class="fa-solid fa-images me-2" aria-hidden="true"></i>Design &amp; Wireframe Previews</h3>
           <div class="wireframe-gallery">
+            <button type="button" class="wireframe-thumb" data-full="works/nationalGamePortal_wireframe.jpg" data-caption="Portal wireframe">
+              <img src="works/nationalGamePortal_wireframe.jpg" alt="Portal wireframe">
+            </button>
             <button type="button" class="wireframe-thumb" data-full="works/hkva_MC_Flow_1.png" data-caption="Organizer login wireframe">
               <img src="works/hkva_MC_Flow_1.png" alt="Organizer login wireframe with assistant ID and password fields">
             </button>
@@ -631,6 +645,9 @@
 
           <h3><i class="fa-solid fa-images me-2" aria-hidden="true"></i>Design &amp; Wireframe Previews</h3>
           <div class="wireframe-gallery">
+            <button type="button" class="wireframe-thumb" data-full="works/reda_wireframe.jpg" data-caption="Website Design Wireframe">
+              <img src="works/reda_wireframe.jpg" alt="Website Design Wireframe">
+            </button>
             <button type="button" class="wireframe-thumb" data-full="works/reda_Home_v2r5r2.png" data-caption="Homepage">
               <img src="works/reda_Home_v2r5r2.png" alt="Louis Loong portfolio homepage">
             </button>
@@ -991,11 +1008,17 @@
             <button type="button" class="wireframe-thumb" data-full="works/mobile_banyan_User-survey.png" data-caption="Banyan survey">
               <img src="works/mobile_banyan_User-survey.png" alt="Banyan survey screen">
             </button>
+            <button type="button" class="wireframe-thumb" data-full="works/HealthCheck_wireframe.jpg" data-caption="Health check Wireframe">
+              <img src="works/HealthCheck_wireframe.jpg" alt="Health check app wireframe">
+            </button>
             <button type="button" class="wireframe-thumb" data-full="works/mobile_checkhealth_xd.png" data-caption="Health check Prototype">
               <img src="works/mobile_checkhealth_xd.png" alt="Health check app prototype screens">
             </button>
             <button type="button" class="wireframe-thumb" data-full="works/mobile_checkhealth_human_model.png" data-caption="Health check body model">
               <img src="works/mobile_checkhealth_human_model.png" alt="Health check body model illustrations">
+            </button>
+            <button type="button" class="wireframe-thumb" data-full="works/engage_flowchart.jpg" data-caption="Engage Wireframe Flowchart">
+              <img src="works/engage_flowchart.jpg" alt="Engage app wireframe flowchart">
             </button>
             <button type="button" class="wireframe-thumb" data-full="works/mobile_mockup_engage_1_SignIn.png" data-caption="Engage sign in">
               <img src="works/mobile_mockup_engage_1_SignIn.png" alt="Engage app sign-in screen">
@@ -1020,6 +1043,9 @@
             </button>
             <button type="button" class="wireframe-thumb" data-full="works/mobile_twbc_screen3.png" data-caption="TWBC screen 3">
               <img src="works/mobile_twbc_screen3.png" alt="TWBC mobile screen 3">
+            </button>
+            <button type="button" class="wireframe-thumb" data-full="works/yanfook_app_wireframe.jpg" data-caption="Yanfook App Wireframe">
+              <img src="works/yanfook_app_wireframe.jpg" alt="Yanfook app wireframe">
             </button>
           </div>
 
