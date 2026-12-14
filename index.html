@@ -493,6 +493,56 @@
     </section>
 
     <!-- ============================================================
+         6A. CREATIVE WORK SECTION
+         ============================================================ -->
+    <section id="creative-work" class="section-block">
+      <div class="container mask-block">
+        <div class="work-section-header">
+          <div class="work-section-heading">
+            <p class="section-kicker">Personal Projects</p>
+            <div class="title-mask">
+              <h2 class="section-title mask-text">Illustration &amp; Board Game Design</h2>
+            </div>
+          </div>
+        </div>
+        <div class="row g-4 fade-in-container">
+          <div class="col-md-6 col-lg-4 fade-in">
+            <article class="project-card h-100">
+              <div class="project-cover has-image">
+                <img src="works/fan_art_fgo.png" alt="Digital fan art illustration">
+              </div>
+              <div class="project-body">
+                <h3>Digital Illustrations</h3>
+                <p>A collection of digital fan art and character illustrations.</p>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                  <span class="badge-pill">Digital Illustration</span>
+                  <span class="badge-pill">Character Art</span>
+                </div>
+                <button type="button" class="btn btn-details" data-bs-toggle="modal" data-bs-target="#modalIllustrations">View Details</button>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 fade-in">
+            <article class="project-card h-100">
+              <div class="project-cover has-image">
+                <img src="works/boardgameDesign_p0.jpg" alt="Early board game design draft">
+              </div>
+              <div class="project-body">
+                <h3>Board Game Idea</h3>
+                <p>Early drafts exploring gameplay, mechanics, and player interaction for a board game concept.</p>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                  <span class="badge-pill">Board Game Design</span>
+                  <span class="badge-pill">Concept Development</span>
+                </div>
+                <button type="button" class="btn btn-details" data-bs-toggle="modal" data-bs-target="#modalBoardGameIdea">View Details</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
          7. CONTACT SECTION
          ============================================================ -->
     <section id="contact" class="section-block contact-section">
@@ -1275,6 +1325,100 @@
             <li><strong>AI as an assistant, not the author:</strong> Reports and prototypes move faster with AI, but a designer still has to verify issues on the live site and decide what is actually worth fixing.</li>
             <li><strong>Show the problem and the direction:</strong> Pairing an audit score with a visible prototype helps non-technical stakeholders understand why a revamp is needed—and what “better” could look like.</li>
           </ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary-custom" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Digital Illustrations -->
+  <div class="modal fade" id="modalIllustrations" tabindex="-1" aria-labelledby="modalIllustrationsLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content project-modal">
+        <div class="modal-header">
+          <h2 class="modal-title" id="modalIllustrationsLabel">Digital Illustrations</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="modal-tagline mb-3">A selection of digital fan art and character illustrations.</p>
+          <div class="artwork-gallery">
+            <figure><img src="works/fan_art_fgo.png" alt="FGO fan art"></figure>
+            <figure><img src="works/fan_art_sk8.png" alt="SK8 fan art"></figure>
+            <figure><img src="works/fan_art_twst_idia.png" alt="Twisted Wonderland Idia fan art"></figure>
+            <figure><img src="works/fan_art_twst_idia_v2.png" alt="Twisted Wonderland Idia fan art, version 2"></figure>
+            <figure><img src="works/fan_art_twst_idia_v3.png" alt="Twisted Wonderland Idia fan art, version 3"></figure>
+            <figure><img src="works/fan_art_twst_mare.png" alt="Twisted Wonderland fan art of Malleus"></figure>
+          </div>
+          <section class="illustration-process" aria-labelledby="illustrationProcessTitle">
+            <h3 id="illustrationProcessTitle"><i class="fa-solid fa-paintbrush me-2" aria-hidden="true"></i>Drawing Process</h3>
+            <p>I start with loose sketches to explore the pose and composition, then develop the lighting and mood. After refining the linework, I build up the colors and background before polishing the final piece with texture, highlights, and details.</p>
+            <ol class="illustration-process-steps">
+              <li>
+                <figure>
+                  <img src="works/fan_art_twst_idia_p0.png" alt="Initial rough sketch exploring the character pose and composition">
+                  <figcaption>1. Rough sketch</figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure>
+                  <img src="works/fan_art_twst_idia_p1.png" alt="Early value and lighting study">
+                  <figcaption>2. Value and lighting study</figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure>
+                  <img src="works/fan_art_twst_idia_p2.png" alt="Refined character line art">
+                  <figcaption>3. Refined line art</figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure>
+                  <img src="works/fan_art_twst_idia_p3.png" alt="Colored illustration with background">
+                  <figcaption>4. Color and background</figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure>
+                  <img src="works/fan_art_twst_idia.png" alt="Finished, fully rendered illustration">
+                  <figcaption>5. Final polish</figcaption>
+                </figure>
+              </li>
+            </ol>
+          </section>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary-custom" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Board Game Idea -->
+  <div class="modal fade" id="modalBoardGameIdea" tabindex="-1" aria-labelledby="modalBoardGameIdeaLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content project-modal">
+        <div class="modal-header">
+          <h2 class="modal-title" id="modalBoardGameIdeaLabel">Board Game Idea</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="modal-tagline mb-3">A collection of early drafts exploring a board game concept, its mechanics, and player experience.</p>
+          <h3><i class="fa-solid fa-lightbulb me-2" aria-hidden="true"></i>Design Process</h3>
+          <ol class="boardgame-process">
+            <li><strong>Set the direction:</strong> Confirm the genre and theme, then research games with similar themes or mechanics.</li>
+            <li><strong>Find the fun:</strong> Explore gameplay possibilities, organize the ideas, and identify the core fun of the game.</li>
+            <li><strong>Prototype and refine:</strong> Once the initial game flow is agreed, build a prototype and playtest it. Refine the design and repeat the playtest cycle multiple times.</li>
+          </ol>
+          <h3><i class="fa-solid fa-images me-2" aria-hidden="true"></i>Idea Drafts</h3>
+          <div class="artwork-gallery">
+            <figure><img src="works/boardgameDesign_p0.jpg" alt="Board game idea draft 0"><figcaption>Draft 0</figcaption></figure>
+            <figure><img src="works/boardgameDesign_p1.jpg" alt="Board game idea draft 1"><figcaption>Draft 1</figcaption></figure>
+            <figure><img src="works/boardgameDesign_p2.jpg" alt="Board game idea draft 2"><figcaption>Draft 2</figcaption></figure>
+            <figure><img src="works/boardgameDesign_p3.jpg" alt="Board game idea draft 3"><figcaption>Draft 3</figcaption></figure>
+            <figure><img src="works/boardgameDesign_p4.jpg" alt="Board game idea draft 4"><figcaption>Draft 4</figcaption></figure>
+          </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary-custom" data-bs-dismiss="modal">Close</button>
