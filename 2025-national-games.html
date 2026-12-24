@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="2025 National Games — system architecture, UI/UX design, and web development case study by Ada.">
+  <title>2025 National Games | Ada</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/styles.css?v=11122026-1">
+</head>
+<body class="page-project" data-lock-nav="true">
+  <div class="bg-lighting-container" aria-hidden="true">
+    <div class="glow-orb glow-orb-primary"></div>
+    <div class="glow-orb glow-orb-secondary"></div>
+    <div class="glow-orb glow-orb-tertiary"></div>
+  </div>
+
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top site-navbar" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand site-logo" href="index.html">Ada</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#work">Work</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#process">Process</a></li>
+          <li class="nav-item"><a class="nav-link" href="internal.html">Internal</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="cursor-follower"></div>
+    <section class="project-detail-hero">
+      <div class="container">
+        <a href="index.html#work" class="project-back-link"><i class="fa-solid fa-arrow-left me-2" aria-hidden="true"></i>Back to featured work</a>
+        <p class="section-kicker">Case Study</p>
+        <h1>2025 National Games</h1>
+        <p class="project-detail-lede">Volunteer engagement and organizer management for the 2025 National Games.</p>
+        <span class="status-badge status-offline"><i class="fa-solid fa-circle-minus me-1" aria-hidden="true"></i>Project Offline / Inactive</span>
+      </div>
+    </section>
+
+    <article class="project-detail">
+      <div class="container">
+        <div class="project-detail-banner cover-games has-image">
+          <img src="works/hkva_banner.png" alt="2025 National Games Hong Kong volunteer program banner">
+        </div>
+
+        <div class="project-detail-layout">
+          <aside class="project-sidebar" aria-label="Project sections">
+            <nav class="project-sidebar-nav">
+              <p>On this page</p>
+              <a href="#project-overview">Project Overview</a>
+              <a href="#project-role">My Role &amp; Duties</a>
+              <a href="#project-challenges">Challenges &amp; Solutions</a>
+              <a href="#project-previews">Design &amp; Wireframes</a>
+              <a href="#project-technologies">Technologies &amp; Skills</a>
+              <a href="#project-learnings">Key Takeaways</a>
+            </nav>
+          </aside>
+
+        <div class="project-detail-content">
+          <section id="project-overview">
+            <h2><i class="fa-solid fa-circle-info me-2" aria-hidden="true"></i>Project Overview</h2>
+            <p>Designed and developed two interconnected systems for event operations:</p>
+            <ol>
+              <li><strong>Volunteer Portal:</strong> A public-facing platform enabling volunteers to browse events, register for activities and materials, complete post-event surveys, and redeem rewards. It also incorporates role-based access control, granting designated group leaders elevated permissions to manage on-site attendance tracking.</li>
+              <li><strong>Organizer Management Portal:</strong> An internal administrative system enabling event staff to broadcast announcements, coordinate volunteers, manage activities, track material inventory and distribution, and generate official certificates.</li>
+            </ol>
+          </section>
+
+          <section id="project-role">
+            <h2><i class="fa-solid fa-user-gear me-2" aria-hidden="true"></i>My Role &amp; Job Duties</h2>
+            <div class="duty-container">
+              <div class="duty-card">
+                <div class="duty-title">System &amp; Flow Design</div>
+                <div class="duty-description">Reviewed client documentation and business rules to map end-to-end flows, multi-role access permissions, and UX structures across both portals on top of existing infrastructure.</div>
+              </div>
+              <div class="duty-card">
+                <div class="duty-title">UI/UX &amp; Web Design</div>
+                <div class="duty-description">Designed clear, accessible interfaces—balancing dense administrative tools for organizers with straightforward registration and attendance flows for volunteers.</div>
+              </div>
+              <div class="duty-card">
+                <div class="duty-title">Front-End &amp; Database Implementation</div>
+                <div class="duty-description">Built responsive web layouts using the company's core CMS/infrastructure, specified data field requirements, and set up corresponding database tables with developers.</div>
+              </div>
+            </div>
+          </section>
+
+          <section id="project-challenges">
+            <h2><i class="fa-solid fa-exclamation-triangle me-2" aria-hidden="true"></i>Challenge &amp; Solutions</h2>
+            <div class="challenge-container">
+              <div class="challenge-card">
+                <div class="challenge-title">Frequent Requirement Changes on a Large-Scale System</div>
+                <div class="challenge-description"><i class="fa-solid fa-triangle-exclamation me-2" aria-hidden="true"></i> <span>Expanding scope and mid-development refinements introduced potential conflicts and display bottlenecks on top of an existing in-house foundation.</span></div>
+                <div class="challenge-solution"><i class="fa-solid fa-lightbulb me-2" aria-hidden="true"></i> <span>Mapped cross-table data relationships for multi-source views (such as the member module) so staff and users could read a unified, scannable details page without friction.</span></div>
+                <div class="challenge-solution"><i class="fa-solid fa-lightbulb me-2" aria-hidden="true"></i> <span>Documented proposed new fields in advance—including field purposes where helpful—for client sign-off before implementing updates.</span></div>
+              </div>
+              <div class="challenge-card">
+                <div class="challenge-title">Strict WCAG Accessibility for a Public Portal</div>
+                <div class="challenge-description"><i class="fa-solid fa-triangle-exclamation me-2" aria-hidden="true"></i> <span>An official public portal for registration and organizer notices required WCAG compliance for diverse users, including those with visual impairments, on top of a legacy in-house codebase with no built-in accessibility support.</span></div>
+                <div class="challenge-solution"><i class="fa-solid fa-lightbulb me-2" aria-hidden="true"></i> <span>Because the original in-house codebase lacked built-in accessibility support, I updated HTML and PHP templates directly where safe without disrupting core system architecture.</span></div>
+                <div class="challenge-solution"><i class="fa-solid fa-lightbulb me-2" aria-hidden="true"></i> <span>Shifted the palette from mint and bluish green to closer, higher-contrast related hues, adjusting the supporting color set in tandem to preserve brand continuity and readability.</span></div>
+                <div class="challenge-solution"><i class="fa-solid fa-lightbulb me-2" aria-hidden="true"></i> <span>Partnered with programmers on deeper structural or logic constraints to resolve remaining barriers while preserving system stability.</span></div>
+              </div>
+            </div>
+          </section>
+
+          <section id="project-previews">
+            <h2><i class="fa-solid fa-images me-2" aria-hidden="true"></i>Design &amp; Wireframe Previews</h2>
+            <div class="project-wireframe-gallery">
+              <figure class="showcase-item"><div class="showcase-thumb wireframe-thumb "><img src="works/nationalGamePortal_wireframe.jpg" alt="Portal wireframe"></div><figcaption>Portal wireframe</figcaption></figure>
+              <figure class="showcase-item"><div class="showcase-thumb wireframe-thumb "><img src="works/hkva_MC_Flow_1.png" alt="Organizer login wireframe with assistant ID and password fields"></div><figcaption>Organizer login wireframe</figcaption></figure>
+              <figure class="showcase-item"><div class="showcase-thumb wireframe-thumb "><img src="works/hkva_MC_Flow_2m.png" alt="Management console flow wireframe"></div><figcaption>Management console flow</figcaption></figure>
+              <figure class="showcase-item"><div class="showcase-thumb wireframe-thumb "><img src="works/hkva_MC_Flow_3m.png" alt="Management console flow wireframe, continued"></div><figcaption>Management operations flow</figcaption></figure>
+              <figure class="showcase-item"><div class="showcase-thumb wireframe-thumb "><img src="works/hkva_MC_Flow_4.png" alt="Management console wireframe"></div><figcaption>Coordinator workflow</figcaption></figure>
+              <figure class="showcase-item"><div class="showcase-thumb wireframe-thumb "><img src="works/hkva_MC_Flow_5m.png" alt="Management console flow wireframe"></div><figcaption>Certificate and rewards flow</figcaption></figure>
+              <figure class="showcase-item"><div class="showcase-thumb wireframe-thumb "><img src="works/hkva_Registration_Page_new_2.png" alt="Volunteer registration page design"></div><figcaption>Volunteer registration page</figcaption></figure>
+            </div>
+          </section>
+
+          <section id="project-technologies">
+            <h2><i class="fa-solid fa-code me-2" aria-hidden="true"></i>Technologies &amp; Skills</h2>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="badge-pill">System & Flow Design</span>
+              <span class="badge-pill">UI/UX Design</span>
+              <span class="badge-pill">HTML/CSS/JS</span>
+              <span class="badge-pill">CMS & UX Implementation</span>
+              <span class="badge-pill">WCAG Accessibility</span>
+            </div>
+          </section>
+
+          <section id="project-learnings">
+            <h2><i class="fa-solid fa-graduation-cap me-2" aria-hidden="true"></i>Key Takeaways &amp; Learnings</h2>
+            <ul>
+              <li><strong>Upfront Planning &amp; Architecture:</strong> Reinforced the crucial importance of thorough pre-development planning, system flow mapping, and database schema definition before writing production code.</li>
+              <li><strong>Web Accessibility (WCAG):</strong> Deepened practical knowledge of WCAG guidelines—learning how to design and code accessible interfaces that accommodate diverse user needs across public portal applications.</li>
+            </ul>
+          </section>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Ada. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="wireframeLightbox" hidden>
+    <button type="button" class="lightbox-close" id="lightboxClose">Close</button>
+    <div class="lightbox-stage" id="lightboxStage">
+      <img class="lightbox-image" id="lightboxImage" alt="">
+    </div>
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <script src="js/script.js?v=21092026-6"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Louis Loong portfolio — system architecture, UI/UX design, CMS integration, and web development case study by Ada.">
+    <title>Louis Loong Portfolio | Ada</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="css/styles.css?v=11122026-1">
+  </head>
+  <body class="page-project" data-lock-nav="true">
+    <div class="bg-lighting-container" aria-hidden="true">
+      <div class="glow-orb glow-orb-primary"></div>
+      <div class="glow-orb glow-orb-secondary"></div>
+      <div class="glow-orb glow-orb-tertiary"></div>
+    </div>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top site-navbar" id="mainNav">
+      <div class="container">
+        <a class="navbar-brand site-logo" href="index.html">Ada</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+            <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#work">Work</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#process">Process</a></li>
+            <li class="nav-item"><a class="nav-link" href="internal.html">Internal</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <main>
+      <div class="cursor-follower"></div>
+      <section class="project-detail-hero">
+        <div class="container">
+          <a href="index.html#work" class="project-back-link"><i class="fa-solid fa-arrow-left me-2"></i>Back to featured work</a>
+          <p class="section-kicker">Case Study</p>
+          <h1>Louis Loong Portfolio</h1>
+          <p class="project-detail-lede">A clean, accessible portfolio and archive for a former Legislative Council Member.</p>
+        </div>
+      </section>
+
+      <article class="project-detail">
+        <div class="container">
+          <div class="project-detail-banner cover-loong has-image">
+            <img src="works/reda_Home_v2r5r2.png" alt="Louis Loong portfolio homepage">
+          </div>
+          <div class="project-detail-layout">
+            <aside class="project-sidebar" aria-label="Project sections">
+              <nav class="project-sidebar-nav">
+                <p>On this page</p>
+                <a href="#overview">Project Overview</a>
+                <a href="#role">My Role & Duties</a>
+                <a href="#challenges">Challenges & Solutions</a>
+                <a href="#previews">Previews</a>
+                <a href="#technologies">Technologies & Skills</a>
+                <a href="#learnings">Key Takeaways</a>
+              </nav>
+            </aside>
+
+            <div class="project-detail-content">
+              <section id="overview">
+                <h2><i class="fa-solid fa-circle-info me-2"></i>Project Overview</h2>
+                <p>
+                  Designed and developed a public portfolio website showcasing recent works, speeches, and legislative contributions for Louis Loong. The company's proprietary CMS was tailored for non-technical stakeholders to manage content seamlessly.
+                </p>
+              </section>
+              
+              <section id="role">
+                <h2><i class="fa-solid fa-user-gear me-2"></i>My Role &amp; Job Duties</h2>
+                <div class="duty-container">
+                  <div class="duty-card">
+                    <div class="duty-title">UI/UX &amp; Web Design</div>
+                    <div class="duty-description">Designed a clean, information-first layout prioritizing readability, visual hierarchy, and accessibility.</div>
+                  </div>
+                  <div class="duty-card">
+                    <div class="duty-title">Visual Assets &amp; Photo Prep</div>
+                    <div class="duty-description">Prepared graphics and edited photos for responsive web placement, aspect ratios, and clean loading.</div>
+                  </div>
+                  <div class="duty-card">
+                    <div class="duty-title">CMS Configuration &amp; Integration</div>
+                    <div class="duty-description">Configured database connections, content/editor components, and CMS-side templates or module settings to power custom front-end views.</div>
+                  </div>
+                  <div class="duty-card">
+                    <div class="duty-title">CMS Customization, Launch &amp; Client Alignment</div>
+                    <div class="duty-description">Partnered with the general manager on client requirements and flagged technical constraints early. After a programmer set up the base CMS, I customized the system to fit client needs, and handled server upload, database connection, and launch configurations before the programmer updated the CDN.</div>
+                  </div>
+                </div>
+              </section>
+
+              <section id="challenges">
+                <h2><i class="fa-solid fa-exclamation-triangle me-2"></i>Challenges &amp; Solutions</h2>
+                <div class="challenge-container">
+                  <div class="challenge-card">
+                    <div class="challenge-title">Uneven Contenct Density</div>
+                    <div class="challenge-description"><i class="fa-solid fa-triangle-exclamation me-2" aria-hidden="true"></i> <span>Source assets varied in availability, risking crowded sections or visual gaps across pages.</span></div>
+                    <div class="challenge-solution"><i class="fa-solid fa-lightbulb me-2" aria-hidden="true"></i> <span>Structured layouts around clear hierarchy and pacing, supplementing limited source assets with stock imagery where appropriate.</span></div>
+                    <div class="challenge-solution"><i class="fa-solid fa-lightbulb me-2" aria-hidden="true"></i> <span>Added a side navigation menu to let users jump directly to specific sections on text-heavy pages.</span></div>
+                  </div>
+                  <div class="challenge-card">
+                    <div class="challenge-title">Safe Content Updates</div>
+                    <div class="challenge-description"><i class="fa-solid fa-triangle-exclamation me-2" aria-hidden="true"></i> <span>Non-technical editors needed to update live pages without breaking layout structure or exposing restricted areas.</span></div>
+                    <div class="challenge-solution"><i class="fa-solid fa-lightbulb me-2" aria-hidden="true"></i> <span>Configured role-based permissions and dedicated CMS fields mapped directly to front-end layout slots.</span></div>
+                  </div>
+                </div>
+              </section>
+
+              <section id="previews">
+                <h2><i class="fa-solid fa-images me-2"></i>Design Previews</h2>
+                <div class="project-wireframe-gallery">
+                  <figure class="showcase-item"><div class="showcase-thumb wireframe-thumb ">>
+                      <img src="works/reda_wireframe.jpg" alt="Website wireframe">
+                  </div>
+                    <figcaption>
+                      Website wireframe
+                    </figcaption>
+                  </figure>
+                  <figure class="showcase-item">
+                    <div class="showcase-thumb wireframe-thumb">
+                      <img src="works/reda_Home_v2r5r2.png" alt="Homepage">
+                    </div>
+                    <figcaption>
+                      Homepage
+                    </figcaption>
+                  </figure>
+                  <figure class="showcase-item">
+                    <div class="showcase-thumb wireframe-thumb">
+                      <img src="works/reda_Inner%20Page%20-%20Weekly%20Sharing.png" alt="Weekly sharing page">
+                    </div>
+                    <figcaption>
+                      Inner page
+                    </figcaption>
+                  </figure>
+                </div>
+              </section>
+              <section id="technologies">
+                <h2><i class="fa-solid fa-code me-2"></i>Technologies &amp; Skills</h2>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="badge-pill">Web Design</span>
+                  <span class="badge-pill">UI/UX Design</span>
+                  <span class="badge-pill">Front-End / CSS</span>
+                  <span class="badge-pill">Graphics Design</span>
+                  <span class="badge-pill">CMS & UX Implementation</span>
+                  <span class="badge-pill">Database Configuration</span>
+                </div>
+              </section>
+              <section id="learnings">
+                <h2><i class="fa-solid fa-graduation-cap me-2"></i>Key Takeaways</h2>
+                <ul>
+                  <li><strong>Balanced Craft & CMS Usability:</strong> Paired visual standards with straightforward CMS controls for non-technical editors, shortlisting the most balanced options for preview before full implementation.</li>
+                  <li><strong>Proactive Edge-Case Prepping:</strong> Anticipated layout and usability issues that only become obvious during visual review, keeping ready-to-apply solutions prepared so updates could ship quickly once stakeholders spotted them.</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>
+          © 2026 Ada. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <div class="lightbox" id="wireframeLightbox" hidden>
+      <button type="button" class="lightbox-close" id="lightboxClose">Close</button>
+      <div class="lightbox-stage" id="lightboxStage">
+        <img class="lightbox-image" id="lightboxImage" alt="">
+      </div>
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="js/script.js?v=21092026-6"></script>
+  </body>
+</html>

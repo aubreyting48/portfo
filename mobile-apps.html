@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mobile app suite — UI/UX design, design systems, and workflow case study by Ada.">
+    <title>Mobile App Suite | Ada</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="css/styles.css?v=11122026-1">
+  </head>
+  <body class="page-project" data-lock-nav="true">
+    <div class="bg-lighting-container" aria-hidden="true">
+      <div class="glow-orb glow-orb-primary"></div>
+      <div class="glow-orb glow-orb-secondary"></div>
+      <div class="glow-orb glow-orb-tertiary"></div>
+    </div>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top site-navbar" id="mainNav">
+      <div class="container">
+        <a class="navbar-brand site-logo" href="index.html">Ada</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+            <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#work">Work</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#process">Process</a></li>
+            <li class="nav-item"><a class="nav-link" href="internal.html">Internal</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <main>
+      <div class="cursor-follower"></div>
+      <section class="project-detail-hero">
+        <div class="container">
+          <a href="index.html#work" class="project-back-link"><i class="fa-solid fa-arrow-left me-2"></i>Back to featured work</a>
+          <p class="section-kicker">Case Study</p>
+          <h1>Health Check App Prototype</h1>
+          <p class="project-detail-lede">
+            Intuitive digital check-ins that simplify student attendance and health tracking.
+          </p>
+        </div>
+      </section>
+      <article class="project-detail">
+        <div class="container">
+          <div class="project-detail-banner">
+            <img src="works/mobile_checkhealth_xd.png" alt="Health check prototype">
+          </div>
+          <div class="project-detail-layout">
+            <aside class="project-sidebar">
+              <nav class="project-sidebar-nav">
+                <p>On this page</p>
+                <a href="#overview">Project Overview</a>
+                <a href="#requirements">Requirements &amp; Constraints</a>
+                <a href="#concept">Design Direction</a>
+                <a href="#previews">Design &amp; Wireframes</a>
+                <a href="#technologies">Technologies &amp; Skills</a>
+                <a href="#learnings">Key Takeaways</a>
+              </nav>
+            </aside>
+            <div class="project-detail-content">
+              <section id="overview">
+                <h2><i class="fa-solid fa-circle-info me-2" aria-hidden="true"></i>Project Overview</h2>
+                <p>
+                  ClickHealth is an application designed to streamline daily student attendance and health check tracking. Built as a fast, classroom-ready data entry tool, it enables staff members to efficiently record student attendance alongside daily health screenings.
+                </p>
+              </section>
+
+              <section id="requirements">
+                <h2><i class="fa-solid fa-palette me-2" aria-hidden="true"></i>Requirements &amp; Constraints</h2>
+                <div class="duty-container">
+                  <div class="duty-card">
+                    <div class="duty-title">Biometric Authentication</div>
+                    <div class="duty-description">Supports Face ID login alongside traditional password authentication for fast, secure access.</div>
+                  </div>
+                  <div class="duty-card">
+                    <div class="duty-title">Role-Based Attendance Management</div>
+                    <div class="duty-description">Enables authorized user roles to create, edit, and delete student attendance records.</div>
+                  </div>
+                  <div class="duty-card">
+                    <div class="duty-title"> Interactive Body-Map Injury Tracking</div>
+                    <div class="duty-description">Features an interactive front-and-back character model allowing staff to pinpoint and log physical injuries by specific body parts.</div>
+                  </div>
+                  <div class="duty-card">
+                    <div class="duty-title">Automated Data Retention</div>
+                    <div class="duty-description">Enforces a strict 30-day data retention policy, permanently purging all records after 30 days for privacy compliance.</div>
+                  </div>
+                  <div class="duty-card">
+                    <div class="duty-title">Scheduled Staff Reminders</div>
+                    <div class="duty-description">Sends automated push notifications twice daily to remind staff to conduct routine health checks.</div>
+                  </div>
+                </div>
+              </section>
+
+              <section id="concept">
+                <h2><i class="fa-solid fa-lightbulb me-2" aria-hidden="true"></i>Design Direction</h2>
+                <div class="concept-container">
+                  <div class="concept-card">
+                    <div class="concept-title">Color Palette</div>
+                    <div class="concept-desc">
+                      The application uses a primary palette of white and blue to establish a calm, trustworthy, and professional atmosphere. This clean visual hierarchy minimizes distractions and guides the user's attention directly toward critical information.
+                    </div>
+                  </div>
+                  <div class="concept-card">
+                    <div class="concept-title">Typography</div>
+                    <div class="concept-desc">
+                      Roboto was chosen for its clean readability and professional, neutral tone, offering reliable cross-device rendering across desktop, tablet, and mobile screens.
+                    </div>
+                  </div>
+                  <div class="concept-card">
+                    <div class="concept-title">Moodboard</div>
+                    <div class="concept-desc">
+                      <img class="img-fluid rounded" src="works/mobile_checkhealth_moodboard.png" alt="Health check Moodboard">
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section id="project-challenges">
+                <h2><i class="fa-solid fa-exclamation-triangle me-2" aria-hidden="true"></i>Challenge &amp; Solutions</h2>
+                <div class="challenge-container">
+                  <div class="challenge-card">
+                    <div class="challenge-title">Slow Injury Selection on Mobile</div>
+                    <div class="challenge-description"><i class="fa-solid fa-triangle-exclamation me-2" aria-hidden="true"></i> <span>Teachers needed to log attendance and injuries rapidly twice a day, making the initial 3D body-model concept impractical on mobile due to extra dragging, rotating, and zooming.</span></div>
+                    <div class="challenge-solution"><i class="fa-solid fa-lightbulb me-2" aria-hidden="true"></i> <span>Replaced the 3D model with a segmented 2D front-and-back body model, enabling teachers to tap the exact injured area accurately in just a few clicks.</span></div>
+                  </div>
+                  <div class="challenge-card">
+                    <div class="challenge-title">Reviewing Injury History & Data Privacy</div>
+                    <div class="challenge-description"><i class="fa-solid fa-triangle-exclamation me-2" aria-hidden="true"></i> <span>Staff needed quick access to past logs to spot recurring injuries when creating a new record, while also complying with strict data-retention limits.</span></div>
+                    <div class="challenge-solution"><i class="fa-solid fa-lightbulb me-2" aria-hidden="true"></i> <span>Embedded a calendar view directly into the daily logging flow so teachers can review recent history on the spot.</span></div>
+                    <div class="challenge-solution"><i class="fa-solid fa-lightbulb me-2" aria-hidden="true"></i> <span>An automated 30-day permanent deletion rule to clear expired records from the database.</span></div>
+                  </div>
+                  <div class="challenge-card">
+                    <div class="challenge-title">Managing Multiple Classrooms</div>
+                    <div class="challenge-description"><i class="fa-solid fa-triangle-exclamation me-2" aria-hidden="true"></i> <span>Teachers often oversee more than one class, creating friction when switching between student rosters.</span></div>
+                    <div class="challenge-solution"><i class="fa-solid fa-lightbulb me-2" aria-hidden="true"></i> <span>Introduced a dedicated class selection screen that lets staff filter and switch between corresponding student lists quickly before taking attendance or logging health checks.</span></div>
+                  </div>
+                </div>
+              </section>
+
+              <section id="previews">
+                <h2><i class="fa-solid fa-images me-2" aria-hidden="true"></i>Design &amp; Wireframes</h2>
+                <div class="project-wireframe-gallery">
+                  <figure class="showcase-item"><div class="showcase-thumb wireframe-thumb "><img src="works/HealthCheck_wireframe.jpg" alt="Health check wireframe">
+                    </div>
+                    <figcaption>
+                      Health check wireframe
+                    </figcaption>
+                  </figure>
+                  <figure class="showcase-item"><div class="showcase-thumb wireframe-thumb "><img src="works/mobile_checkhealth_flowchart.png" alt="Health check flowchart">
+                    </div>
+                    <figcaption>
+                      App flowchart
+                    </figcaption>
+                  </figure>
+                  <figure class="showcase-item"><div class="showcase-thumb wireframe-thumb "><img src="works/mobile_checkhealth_defaultComponent.png" alt="Health check default component">
+                    </div>
+                    <figcaption>
+                      App default component
+                    </figcaption>
+                  </figure>
+                  <figure class="showcase-item">
+                    <div class="showcase-thumb wireframe-thumb "><img src="works/mobile_checkhealth_xd.png" alt="Health check prototype">
+                    </div>
+                    <figcaption>
+                      Health check prototype
+                    </figcaption>
+                  </figure>
+                </div>
+              </section>
+              
+              <section id="technologies">
+                <h2><i class="fa-solid fa-laptop-code me-2" aria-hidden="true"></i>Technologies &amp; Skills</h2>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="badge-pill">Mobile UI/UX</span>
+                  <span class="badge-pill">Information Architecture</span>
+                  <span class="badge-pill">Journey Mapping</span>
+                  <span class="badge-pill">Prototyping</span>
+                  <span class="badge-pill">Workflow Optimization</span>
+                </div>
+              </section>
+              <section id="learnings">
+                <h2><i class="fa-solid fa-graduation-cap me-2" aria-hidden="true"></i>Key Takeaways</h2>
+                <ul>
+                  <li>
+                    <strong>Scalable Component Cohesion:</strong> Built reusable, component-level UI systems to maintain visual and functional consistency across distinct mobile applications.
+                  </li>
+                  <li>
+                    <strong>Progressive Data Entry:</strong> Learned to break down dense, time-sensitive data entry into logical, sequential steps—reducing cognitive load and keeping daily classroom workflows fast.
+                  </li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>
+          © 2026 Ada. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <div class="lightbox" id="wireframeLightbox" hidden>
+      <button type="button" class="lightbox-close" id="lightboxClose">Close</button>
+      <div class="lightbox-stage" id="lightboxStage">
+        <img class="lightbox-image" id="lightboxImage" alt="">
+      </div>
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="js/script.js?v=21092026-6"></script>
+  </body>
+</html>
