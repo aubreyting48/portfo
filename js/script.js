@@ -354,27 +354,61 @@ function initWorkFilter() {
 
   const tagLabels = {
     "ai-assisted": "AI-Assisted",
-    "cms-development-inhouse": "CMS Development (In-house)",
-    "cms-development-thirdparty": "CMS Development (Third-party)",
-    "front-end-development": "Front-End Development",
+    "brand-identity": "Brand Identity",
+    "cms-development": "CMS Development",
+    "data-systems": "Data & Database",
     "mobile-app-design": "Mobile App Design",
+    "project-coordination": "Project Coordination",
+    "prototyping": "Prototyping",
     "system-development": "System Development",
     "uxui-design": "UX/UI Design",
-    "wcag": "WCAG",
     "web-accessibility": "Web Accessibility",
-    "web-development": "Web Development",
-    "web-design": "Web Design",
+    "web-design-development": "Web Design & Development",
     "workflow-design": "Workflow Design"
   };
 
+  const tagAliases = {
+    "ai-assisted-workflow": "ai-assisted",
+    "cms-customization": "cms-development",
+    "cms-development-inhouse": "cms-development",
+    "cms-development-thirdparty": "cms-development",
+    "color-theory": "brand-identity",
+    "coordination": "project-coordination",
+    "creative-direction": "brand-identity",
+    "data-mapping": "data-systems",
+    "database": "data-systems",
+    "dynamic-data-integration": "data-systems",
+    "ecommerce-workflows": "data-systems",
+    "front-end-development": "web-design-development",
+    "graphics-design": "brand-identity",
+    "information-architecture": "uxui-design",
+    "journey-mapping": "uxui-design",
+    "logo-design": "brand-identity",
+    "responsive-layout": "web-design-development",
+    "sql": "data-systems",
+    "system-design": "system-development",
+    "ux-review": "uxui-design",
+    "vector-illustration": "brand-identity",
+    "wcag": "web-accessibility",
+    "web-accessibility": "web-accessibility",
+    "website-audit": "ai-assisted",
+    "web-development": "web-design-development",
+    "web-design": "web-design-development",
+    "prototype": "prototyping"
+  };
+
+  const normalizeTag = (tag) => tagAliases[tag] || tag;
   const formatTag = (tag) => tagLabels[tag] || tag
     .split("-")
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
 
-  const tags = [...new Set(projects.flatMap((project) => (
-    project.dataset.tags.split(/\s+/).filter(Boolean)
-  )))].sort((a, b) => formatTag(a).localeCompare(formatTag(b)));
+  const getProjectTags = (project) => [...new Set(
+    project.dataset.tags.split(/\s+/).filter(Boolean).map(normalizeTag)
+  )];
+
+  const tags = [...new Set(projects.flatMap(getProjectTags))]
+    .sort((a, b) => formatTag(a).localeCompare(formatTag(b)));
 
   tags.forEach((tag) => {
     const option = document.createElement("option");
@@ -454,7 +488,7 @@ function initWorkFilter() {
     const enteringProjects = [];
 
     projects.forEach((project) => {
-      const projectTags = project.dataset.tags.split(/\s+/);
+      const projectTags = getProjectTags(project);
       const isVisible = !selectedTag || projectTags.includes(selectedTag);
       const wasHidden = project.classList.contains("d-none")
         || project.classList.contains("is-filter-exiting");
@@ -475,7 +509,7 @@ function initWorkFilter() {
 
     if (reduceMotion.matches) {
       projects.forEach((project) => {
-        const isVisible = !selectedTag || project.dataset.tags.split(/\s+/).includes(selectedTag);
+        const isVisible = !selectedTag || getProjectTags(project).includes(selectedTag);
         project.classList.toggle("d-none", !isVisible);
         project.toggleAttribute("aria-hidden", !isVisible);
         project.toggleAttribute("inert", !isVisible);
@@ -506,7 +540,7 @@ function initWorkFilter() {
         });
 
         const visibleProjects = projects.filter((project) => (
-          !selectedTag || project.dataset.tags.split(/\s+/).includes(selectedTag)
+          !selectedTag || getProjectTags(project).includes(selectedTag)
         ));
 
         enteringProjects.forEach((project) => {
